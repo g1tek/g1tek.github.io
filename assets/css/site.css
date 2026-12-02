@@ -1,4 +1,4 @@
-/* Bubble Duck Car Wash: marketing + support site. Shared by index.html and support.html. */
+/* Quacky's Car Wash: marketing + support site. Shared by index.html and support.html. */
 
 :root {
   --navy: #13224a;
@@ -233,3 +233,15 @@ p { margin: 0 0 1em; }
 .tldr { background: var(--sky-pale); border-radius: 18px; padding: 18px 22px; margin: 1.2em 0 1.6em; }
 .tldr ul { margin: 0; }
 .section + .section { padding-top: 0; }
+
+/* Apple's badge (its own artwork, untouched) and the screenshot strip. */
+.badge-link { display: inline-block; line-height: 0; transition: transform .15s ease; }
+.badge-link:hover { transform: translateY(-2px); }
+.badge-link img { height: 64px; width: auto; }
+.cta-band .badge-link { justify-self: center; }
+.gallery { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 20px; -webkit-overflow-scrolling: touch; }
+.gallery img { flex: 0 0 min(760px, 86vw); height: auto; border-radius: 22px; scroll-snap-align: center; box-shadow: 0 14px 34px rgba(11, 15, 26, .22); }
+@media (max-width: 719px) {
+  .badge-link img { height: 54px; }
+  .hero { min-height: max(960px, 100svh); }
+}
