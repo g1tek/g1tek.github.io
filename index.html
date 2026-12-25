@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Quacky's Car Wash</title>
-  <meta name="description" content="Hose, foam and scrub muddy cartoon cars until they sparkle. 300 levels, funny animal customers and a rubber-duck boss who loves a good shine. Free on iPhone and iPad.">
+  <title>Quacky's Car Wash: the satisfying car wash game</title>
+  <meta name="description" content="A relaxing car wash you play with one finger. Scrub thick mud, pile on foam, rinse and polish 29 rides across 300 levels. Free on iPhone and iPad.">
   <meta name="theme-color" content="#3fb2ff">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Quacky's Car Wash">
-  <meta property="og:description" content="Hose, foam and scrub muddy cartoon cars until they sparkle. Free on iPhone and iPad.">
-  <meta property="og:image" content="https://g1tek.github.io/assets/img/shot-title.jpg">
+  <meta property="og:description" content="From muddy to sparkling, one satisfying wipe at a time. Free on iPhone and iPad.">
+  <meta property="og:image" content="https://g1tek.github.io/assets/img/share.jpg">
+  <meta property="og:url" content="https://g1tek.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6833434699">
   <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
@@ -17,6 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/rides/icecream-wide-before.webp" media="(min-width: 820px) and (orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/rides/icecream-tall-before.webp" media="(max-width: 819px), (orientation: portrait)" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -26,6 +29,7 @@
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/img/app-icon-180.png" alt="" width="42" height="42"><span>Quacky's Car Wash</span></a>
       <nav class="nav" aria-label="Main">
+        <a class="nav-hide-sm" href="#watch">Watch</a>
         <a class="nav-hide-sm" href="#how">How it plays</a>
         <a href="support.html">Support</a>
         <a class="nav-cta" href="#get">Get the app</a>
@@ -34,101 +38,90 @@
   </header>
 
   <main id="main">
-    <!-- HERO: the <canvas> is an animated, interactive car wash (assets/js/wash.js) -->
+    <!-- HERO: one button turns the muddy ride clean (assets/js/before-after.js). Real pictures from the game. -->
     <section class="hero" aria-labelledby="hero-title">
-      <canvas id="wash-scene" aria-hidden="true"></canvas>
-      <div class="hero__content">
-        <img class="hero__logo" src="assets/img/logo.png" width="960" height="540" alt="Quacky's Car Wash, with Quacky the duck giving a thumbs up">
-        <h1 id="hero-title">Hose it. Foam it. Make it sparkle!</h1>
-        <p class="hero__lead">The muddiest rides in town are lining up. Blast, scrub and polish cartoon cars from grimy to gleaming, one wheel, mirror and seat at a time.</p>
-        <div class="cta-row">
-          <a class="badge-link" href="https://apps.apple.com/app/id6833434699" aria-label="Download Quacky's Car Wash on the App Store"><img src="assets/img/app-store-badge.svg" width="216" height="72" alt="Download on the App Store"></a>
-          <a class="btn-ghost" href="#how">See how it plays ↓</a>
-        </div>
-        <p class="meta">Free to play · iPhone and iPad · Contains ads · No in-app purchases</p>
+      <div class="stage" role="img" aria-label="The ice cream van, covered in mud">
+        <picture class="pic pic--before">
+          <source media="(max-width: 819px), (orientation: portrait)" srcset="assets/img/rides/icecream-tall-before.webp">
+          <img src="assets/img/rides/icecream-wide-before.webp" width="2400" height="1350" alt="" fetchpriority="high">
+        </picture>
+        <picture class="pic pic--after">
+          <source media="(max-width: 819px), (orientation: portrait)" srcset="assets/img/rides/icecream-tall-after.webp">
+          <img src="assets/img/rides/icecream-wide-after.webp" width="2400" height="1350" alt="" loading="lazy">
+        </picture>
+        <canvas class="stage__suds"></canvas>
+        <span class="stage__tag" aria-hidden="true">Before</span>
       </div>
-      <div class="scrub-hint" aria-hidden="true">🧽 Drag across the car to scrub it!</div>
+      <div class="panel">
+        <div class="wrap panel__row">
+          <div class="panel__words">
+            <h1 id="hero-title">From muddy to sparkling</h1>
+            <p id="ride-line" aria-live="polite">The ice cream van has had quite a week.</p>
+          </div>
+          <div class="panel__do">
+            <button id="wash-button" class="wash-button" type="button" hidden>Wash it!</button>
+            <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6833434699?pt=129385468&amp;mt=8&amp;ct=website" aria-label="Download Quacky's Car Wash on the App Store"><img src="assets/img/app-store-badge.svg" width="216" height="72" alt="Download on the App Store"></a>
+          </div>
+          <p class="meta">Free on iPhone and iPad. Contains ads, no in-app purchases.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="watch" aria-labelledby="watch-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="watch-title">Watch a wash</h2>
+          <p>Turn the sound up. This is all real play, done with one finger.</p>
+        </div>
+        <video class="film" controls playsinline preload="none" poster="assets/img/wash-poster.webp" width="1280" height="590" aria-label="Twenty-four seconds of washing in Quacky's Car Wash, with music and game sounds">
+          <source src="assets/video/wash.mp4" type="video/mp4">
+        </video>
+      </div>
     </section>
 
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">How a wash goes</span>
-          <h2 id="how-title">From muddy to marvellous</h2>
-          <p>Every customer brings a filthy ride and a funny request. Quacky hands you the right tool and you make it shine.</p>
+          <h2 id="how-title">How a wash goes</h2>
+          <p>Quacky hands you the right tool. The cleaning is all yours.</p>
         </div>
-        <div class="flow">
-          <article class="step">
-            <figure class="step__shot"><img src="assets/img/shot-map.jpg" width="1280" height="720" alt="The level map: a winding beach road with level 1 unlocked and Quacky's pin" loading="lazy"></figure>
-            <div>
-              <div class="step__num">1</div>
-              <h3>Pick your next customer</h3>
-              <p>Follow the road through 300 levels, from Sunny Beach to Muddy Farm and on to Speed City. Each stop brings a new animal customer and a new mess.</p>
-            </div>
-          </article>
-          <article class="step">
-            <figure class="step__shot"><img src="assets/img/shot-foam.jpg" width="1280" height="720" alt="Covering an ice cream van in fluffy purple foam" loading="lazy"></figure>
-            <div>
-              <div class="step__num">2</div>
-              <h3>Blast, foam and scrub</h3>
-              <p>Scrub off thick mud, pile on fluffy foam, rinse it all away and bring out the true colour with a shine. Each tool has its own feel, sound and buzz.</p>
-            </div>
-          </article>
-          <article class="step">
-            <figure class="step__shot"><img src="assets/img/shot-wheel.jpg" width="1280" height="720" alt="Drawing a clover on a muddy wheel to clean it" loading="lazy"></figure>
-            <div>
-              <div class="step__num">3</div>
-              <h3>Sweat the small stuff</h3>
-              <p>Draw a star, a flower or a clover to clean each wheel, polish the headlights, swipe the mirrors, then head inside to vacuum crumbs, wipe the dash and hang the duck air freshener.</p>
-            </div>
-          </article>
-          <article class="step">
-            <figure class="step__shot"><img src="assets/img/shot-style.jpg" width="1280" height="720" alt="The customise screen with a hover racer glowing hot magenta" loading="lazy"></figure>
-            <div>
-              <div class="step__num">4</div>
-              <h3>Make it yours</h3>
-              <p>Earn stars, coins and tips. Unlock vehicles for relaxing Free Wash, then style them with paint, wraps, rims and underglow.</p>
-            </div>
-          </article>
+        <ol class="moments">
+          <li><img src="assets/img/step-mud.webp" width="1400" height="644" alt="Scrubbing thick mud off a monster truck with a sponge" loading="lazy"><h3>Scrub off the mud</h3><p>It’s thick, it’s crackly, and it comes off exactly where you rub.</p></li>
+          <li><img src="assets/img/step-foam.webp" width="1400" height="644" alt="Covering a sports car in rainbow foam" loading="lazy"><h3>Throw a foam party</h3><p>Pile on the suds in any colour you’ve collected, then hose the lot away.</p></li>
+          <li><img src="assets/img/step-wheel.webp" width="1400" height="644" alt="Drawing a flower shape on a muddy wheel to clean it" loading="lazy"><h3>Draw the wheels clean</h3><p>Trace a flower, a star or a clover and the rim comes up like new.</p></li>
+          <li><img src="assets/img/step-polish.webp" width="1400" height="644" alt="Polishing a car until the red paint shines" loading="lazy"><h3>Buff it to a shine</h3><p>Small circles, big sparkle. Then slide between before and after to see what you did.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="pair">
+          <img src="assets/img/puzzle.webp" width="1400" height="644" alt="The puzzle gallery, with finished pictures and some still missing" loading="lazy">
+          <div>
+            <h2 id="more-title">What’s in the picture?</h2>
+            <p>Every level you finish gives you puzzle pieces, and some slip in while you wash. There are 50 pictures to complete, and you won’t know what one shows until the last piece drops in.</p>
+          </div>
+        </div>
+        <div class="pair pair--flip">
+          <img src="assets/img/map.webp" width="1400" height="644" alt="The level map, a beach road winding past palm trees" loading="lazy">
+          <div>
+            <h2>300 levels, 29 rides</h2>
+            <p>Follow the road from Sunny Beach to Muddy Farm and on to Speed City. Finish a level and its vehicle is yours for Free Wash, with no clock and no stars. Paint it, wrap it and give it a glow.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="know-title">
       <div class="wrap">
-        <h2 id="gallery-title" class="section-head" style="margin-bottom:28px">Even spaceships need a wash</h2>
-        <div class="gallery">
-          <img src="assets/img/store-1-spaceship.jpg" width="1147" height="528" alt="A spaceship, half muddy and half gleaming" loading="lazy">
-          <img src="assets/img/store-2-grime.jpg" width="1147" height="528" alt="Scrubbing the grime off a monster truck" loading="lazy">
-          <img src="assets/img/store-3-foam.jpg" width="1147" height="528" alt="An ice cream van covered in foam" loading="lazy">
-          <img src="assets/img/store-4-draw.jpg" width="1147" height="528" alt="Drawing a clover to clean a wheel" loading="lazy">
-          <img src="assets/img/store-5-shine.jpg" width="1147" height="528" alt="A rally car, muddy before and shining after" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tint" aria-label="At a glance">
-      <div class="wrap">
-        <div class="stats">
-          <div class="stat"><b>300</b><span>levels to wash</span></div>
-          <div class="stat"><b>29</b><span>rides to wash</span></div>
-          <div class="stat"><b>8</b><span>wash tools</span></div>
-          <div class="stat"><b>3</b><span>sunny places</span></div>
-        </div>
-        <div class="features">
-          <div class="feature"><div class="ico">🫧</div><h3>So satisfying</h3><p>Real dirt that comes off where you scrub, with suds, drips and a squeaky-clean shine.</p></div>
-          <div class="feature"><div class="ico">⏱️</div><h3>Never stuck</h3><p>Call “Quacky, help!” any time. Every wash ends smooth, clean and sparkling.</p></div>
-          <div class="feature"><div class="ico">🧩</div><h3>Tricky grime</h3><p>Tar, gum, stickers, bird mess, barnacles and ice. Each one needs a different trick.</p></div>
-          <div class="feature"><div class="ico">🎁</div><h3>Daily treats</h3><p>Daily gifts, a daily special car and 50 puzzle pictures to complete.</p></div>
-          <div class="feature"><div class="ico">🚒</div><h3>Special rides</h3><p>Fire trucks, duck boats, moon rovers and even a spaceship, each with jobs of their own.</p></div>
-          <div class="feature"><div class="ico">✈️</div><h3>Play offline</h3><p>Short sessions, one finger, no sign-in. Wash anywhere.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="splashy-title">
-      <div class="wrap">
-        <h2 id="splashy-title" class="section-head" style="margin-bottom:28px">Meet the boss</h2>
+        <h2 id="know-title" class="section-head section-head--tight">Good to know</h2>
+        <ul class="facts">
+          <li><b>No lives, no game over.</b> Every wash ends clean, and Quacky helps if you’re stuck.</li>
+          <li><b>Nothing to buy.</b> Every ride, foam and style is unlocked by washing. Ads keep it free.</li>
+          <li><b>Works offline.</b> Wash on a plane, a train or the sofa.</li>
+          <li><b>No sign-up.</b> Your progress stays on your device and in your own iCloud.</li>
+        </ul>
         <div class="splashy">
           <img src="assets/img/splashy.png" width="256" height="256" alt="Quacky, a yellow rubber duck in a blue cap and overalls" loading="lazy">
           <blockquote class="bubble">"Quack! Grab a hose. If it's muddy, it's ours, and if it's ours, it SPARKLES!"<cite>Quacky, owner and head duck</cite></blockquote>
@@ -143,10 +136,10 @@
             <i style="width:70px;height:70px;left:4%;top:-20px"></i><i style="width:34px;height:34px;left:40%;bottom:12px"></i><i style="width:110px;height:110px;right:-30px;bottom:-40px"></i><i style="width:22px;height:22px;left:62%;top:18px"></i>
           </div>
           <div>
-            <h2 id="get-title">Get Quacky's Car Wash</h2>
-            <p>Free on iPhone and iPad.</p>
+            <h2 id="get-title">Your first customer is waiting</h2>
+            <p>And they’ve driven through a field.</p>
           </div>
-          <a class="badge-link" href="https://apps.apple.com/app/id6833434699" aria-label="Download Quacky's Car Wash on the App Store"><img src="assets/img/app-store-badge.svg" width="216" height="72" alt="Download on the App Store"></a>
+          <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6833434699?pt=129385468&amp;mt=8&amp;ct=website" aria-label="Download Quacky's Car Wash on the App Store"><img src="assets/img/app-store-badge.svg" width="216" height="72" alt="Download on the App Store"></a>
         </div>
       </div>
     </section>
@@ -165,6 +158,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/wash.js" defer></script>
+  <script src="assets/js/before-after.js" defer></script>
 </body>
 </html>
